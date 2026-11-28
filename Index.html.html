@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adi Sadedy — Perencanaan, Analisis Data & Otomasi Sistem Digital</title>
+  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & ADAPTIVE GLASSMORPHISM THEME (LIGHT GLASS / OBSIDIAN GLASS)
+       ========================================================================== */
+    :root {
+      --bg-base: #eef2ff;
+      --bg-gradient-1: rgba(126, 34, 206, 0.24);
+      --bg-gradient-2: rgba(37, 99, 235, 0.22);
+      --bg-gradient-3: rgba(249, 115, 22, 0.16);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent-primary: #7e22ce;
+      --accent-secondary: #2563eb;
+      --accent-soft: rgba(126, 34, 206, 0.11);
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-outer: rgba(126, 34, 206, 0.12);
+      --glass-shadow: 0 22px 50px rgba(76, 29, 149, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --glass-shadow-hover: 0 28px 60px rgba(76, 29, 149, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --input-bg: rgba(255, 255, 255, 0.74);
+      --input-border: rgba(196, 181, 253, 0.75);
+      --spotlight-color: rgba(126, 34, 206, 0.12);
+      --pill-active-bg: #18181b;
+      --pill-active-text: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #09090f;
+      --bg-gradient-1: rgba(147, 51, 234, 0.28);
+      --bg-gradient-2: rgba(37, 99, 235, 0.24);
+      --bg-gradient-3: rgba(236, 72, 153, 0.18);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #c084fc;
+      --accent-secondary: #60a5fa;
+      --accent-soft: rgba(192, 132, 252, 0.16);
+      --glass-bg: rgba(22, 22, 34, 0.58);
+      --glass-bg-strong: rgba(28, 28, 44, 0.82);
+      --glass-bg-subtle: rgba(30, 30, 46, 0.44);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-border-outer: rgba(192, 132, 252, 0.18);
+      --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --glass-shadow-hover: 0 30px 68px rgba(126, 34, 206, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --input-bg: rgba(15, 15, 24, 0.65);
+      --input-border: rgba(192, 132, 252, 0.28);
+      --spotlight-color: rgba(192, 132, 252, 0.16);
+      --pill-active-bg: #a855f7;
+      --pill-active-text: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       AMBIENT ANIMATED MESH GRADIENT ORBS
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.95;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -10%;
+      left: -8%;
+      background: radial-gradient(circle, var(--bg-gradient-1) 0%, transparent 70%);
+      animation: floatOrbOne 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 45vw;
+      height: 45vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 18%;
+      right: -10%;
+      background: radial-gradient(circle, var(--bg-gradient-2) 0%, transparent 70%);
+      animation: floatOrbTwo 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -12%;
+      left: 25%;
+      background: radial-gradient(circle, var(--bg-gradient-3) 0%, transparent 70%);
+      animation: floatOrbThree 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(6vw, 7vh) scale(1.12); }
+    }
+
+    @keyframes floatOrbTwo {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-7vw, 8vh) scale(0.94); }
+    }
+
+    @keyframes floatOrbThree {
+      0% { transform: translate(0, 0) scale(0.96); }
+      100% { transform: translate(5vw, -6vh) scale(1.1); }
+    }
+
+    /* ==========================================================================
+       GLASSMORPHISM SURFACES & SPECULAR EFFECTS
+       ========================================================================== */
+    .glass-nav {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: all 0.35s ease;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: var(--accent-primary);
+    }
+
+    .glass-subtle {
+      background: var(--glass-bg-subtle);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Cursor Spotlight Effect */
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-color),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 3D Tilt & Specular Sheen on Hero Card */
+    .tilt-stage {
+      perspective: 1100px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+    }
+
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.05) 40%,
+        transparent 70%
+      );
+      opacity: 0.65;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Typography & Accents */
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-glass {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-primary-glass {
+      background: linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 10px 26px rgba(126, 34, 206, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(126, 34, 206, 0.38);
+    }
+
+    .btn-secondary-glass {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary-glass:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+    }
+
+    .filter-pill {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      background: var(--glass-bg-subtle);
+    }
+
+    .filter-pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      box-shadow: 0 6px 18px rgba(24, 24, 27, 0.2);
+    }
+
+    /* Local Media Asset Containers (Logo.png, Foto.png, Beranda.jpg) */
+    .avatar-foto {
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    .beranda-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(180deg, rgba(17, 24, 39, 0.14) 0%, rgba(17, 24, 39, 0.58) 65%, rgba(17, 24, 39, 0.88) 100%),
+        url("Beranda.jpg"),
+        linear-gradient(135deg, #4c1d95 0%, #1d4ed8 55%, #0f172a 100%);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .mansakai-preview-banner {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(160deg, rgba(24, 24, 36, 0.62) 0%, rgba(76, 29, 149, 0.72) 55%, rgba(15, 23, 42, 0.86) 100%),
+        url("Beranda.jpg"),
+        linear-gradient(135deg, #7e22ce 0%, #2563eb 100%);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Form Controls */
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.16);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typewriter Cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: var(--accent-primary);
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: blinkCursor 0.85s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      50% { opacity: 0; }
+    }
+
+    /* Modal Backdrop */
+    .modal-overlay {
+      background: rgba(15, 15, 26, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="selection:bg-purple-600 selection:text-white">
+  <!-- Ambient Floating Gradient Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- 1. STICKY FLOATING GLASS NAVBAR -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <nav class="glass-nav max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity with Logo.png -->
+      <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+        <div class="relative w-10 h-10 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-md group-hover:scale-105 transition-transform shrink-0">
+          <img
+            src="Logo.png"
+            alt="Logo Adi Sadedy"
+            class="w-full h-full object-contain p-1"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden w-full h-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-display font-bold text-sm">
+            AS
+          </span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-semibold text-sm sm:text-base block" style="color: var(--text-primary);">Adi Sadedy</span>
+          <span class="text-[11px] block" style="color: var(--text-muted);">Banggai Kepulauan</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <div class="hidden md:flex items-center gap-1 text-xs lg:text-sm font-medium">
+        <a href="#beranda" class="px-3.5 py-2 rounded-full hover:bg-purple-500/10 transition-colors" style="color: var(--text-primary);">Beranda</a>
+        <a href="#tentang" class="px-3.5 py-2 rounded-full hover:bg-purple-500/10 transition-colors" style="color: var(--text-primary);">Tentang</a>
+        <a href="#proyek" class="px-3.5 py-2 rounded-full hover:bg-purple-500/10 transition-colors" style="color: var(--text-primary);">Portofolio</a>
+        <a href="#keahlian" class="px-3.5 py-2 rounded-full hover:bg-purple-500/10 transition-colors" style="color: var(--text-primary);">Keahlian</a>
+        <a href="#kontak" class="px-3.5 py-2 rounded-full hover:bg-purple-500/10 transition-colors" style="color: var(--text-primary);">Kontak</a>
+      </div>
+
+      <!-- Theme Switcher, Avatar & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="btnThemeToggle"
+          type="button"
+          aria-label="Ubah Tema Kaca"
+          class="btn-secondary-glass px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
+        >
+          <i id="iconTheme" class="fa-solid fa-moon text-purple-600"></i>
+          <span id="labelTheme" class="hidden sm:inline">Obsidian Glass</span>
+        </button>
+
+        <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white/90 shadow-md shrink-0 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+          <img
+            src="Foto.png"
+            alt="Avatar Adi Sadedy"
+            class="w-full h-full avatar-foto"
+            onerror="this.onerror=null; this.src='Beranda.jpg';"
+          />
+        </div>
+
+        <button
+          id="btnMobileMenu"
+          type="button"
+          aria-label="Buka Menu Navigasi"
+          class="md:hidden btn-secondary-glass w-10 h-10 rounded-full flex items-center justify-center cursor-pointer"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Glass Panel -->
+    <div id="mobileMenuPanel" class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-nav rounded-3xl p-4">
+      <div class="flex flex-col gap-1.5 text-sm font-medium">
+        <a href="#beranda" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-purple-500/10" style="color: var(--text-primary);">Beranda</a>
+        <a href="#tentang" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-purple-500/10" style="color: var(--text-primary);">Tentang</a>
+        <a href="#proyek" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-purple-500/10" style="color: var(--text-primary);">Portofolio</a>
+        <a href="#keahlian" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-purple-500/10" style="color: var(--text-primary);">Keahlian</a>
+        <a href="#kontak" class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-purple-500/10" style="color: var(--text-primary);">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20">
+    <!-- 2. HERO SECTION WITH 3D TILT GLASS CARD & TYPEWRITER -->
+    <section id="beranda" class="pt-2 sm:pt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Column: Intro & CTA -->
+        <div class="lg:col-span-7 space-y-6 reveal-item">
+          <div class="inline-flex items-center gap-2.5 badge-glass px-4 py-2 rounded-full text-xs sm:text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Perencanaan, Analisis Data &amp; Transformasi Digital Pemerintahan</span>
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base font-medium tracking-wide uppercase" style="color: var(--accent-primary);">
+              Portofolio Profesional
+            </p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12]">
+              Halo, Saya <span class="text-gradient">Adi Sadedy</span>
+            </h1>
+            <div class="text-lg sm:text-xl font-medium pt-1 min-h-[2.25rem]" style="color: var(--text-secondary);">
+              Spesialis <span id="typewriterText" class="font-semibold" style="color: var(--accent-primary);">Data Analytics &amp; BI</span><span class="typewriter-cursor"></span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+            Berfokus pada perencanaan pembangunan daerah, pengolahan data analitik pemerintahan, otomasi alur kerja perkantoran, serta pengembangan ekosistem aplikasi <em>no-code/low-code</em> dan dasbor eksekutif di <strong>Kabupaten Banggai Kepulauan</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="https://kanggilian-crypto.github.io/Mansakai/" target="_blank" rel="noopener noreferrer" class="btn-primary-glass px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2.5">
+              <span>Buka Aplikasi Mansakai</span>
+              <i class="fa-solid fa-up-right-from-square text-xs"></i>
+            </a>
+            <a href="#proyek" class="btn-secondary-glass px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2.5">
+              <i class="fa-solid fa-folder-open text-xs" style="color: var(--accent-primary);"></i>
+              <span>Lihat Portofolio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Tilt Glass Profile Card -->
+        <div class="lg:col-span-5 tilt-stage reveal-item">
+          <div id="heroTiltCard" class="tilt-card glass-panel rounded-[30px] p-5 sm:p-6 relative">
+            <div class="tilt-sheen"></div>
+
+            <!-- Banner Visual Beranda.jpg + Foto.png Avatar Overlay -->
+            <div class="beranda-hero-banner rounded-2xl p-4 sm:p-5 mb-5 min-h-[175px] flex flex-col justify-end text-white shadow-inner">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/90 shadow-xl shrink-0 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                    <img
+                      src="Foto.png"
+                      alt="Foto Profil Adi Sadedy"
+                      class="w-full h-full avatar-foto"
+                      onerror="this.onerror=null; this.src='Beranda.jpg';"
+                    />
+                  </div>
+                  <div>
+                    <h2 class="font-display font-semibold text-lg leading-tight text-white drop-shadow-sm">Adi Sadedy</h2>
+                    <p class="text-xs mt-0.5 text-white/85">Perencanaan &amp; Sistem Digital</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-md border border-white/35 text-white shrink-0">
+                  Bangkep
+                </span>
+              </div>
+            </div>
+
+            <!-- Simulated Live System Architecture Preview inside Glass Card -->
+            <div class="glass-subtle rounded-2xl p-4 space-y-3.5 mb-5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium" style="color: var(--text-secondary);">Portofolio Utama</span>
+                <a href="https://kanggilian-crypto.github.io/Mansakai/" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                  <i class="fa-solid fa-up-right-from-square mr-1"></i>Mansakai Live
+                </a>
+              </div>
+
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span style="color: var(--text-secondary);">Pemetaan Kesejahteraan (MANSAKAI)</span>
+                    <span class="font-semibold">3 Modul</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-purple-500/15 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-purple-600 to-blue-600 w-[94%]"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span style="color: var(--text-secondary);">Verifikasi Berjenjang &amp; AppSheet</span>
+                    <span class="font-semibold">End-to-End</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-blue-500/15 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 w-[90%]"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span style="color: var(--text-secondary);">Dasbor Perumahan &amp; Infrastruktur</span>
+                    <span class="font-semibold">Real-Time</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-orange-500/15 overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-purple-500 w-[88%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="glass-subtle rounded-2xl p-3">
+                <div class="font-display font-bold text-lg text-gradient">12</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">Kecamatan</div>
+              </div>
+              <div class="glass-subtle rounded-2xl p-3">
+                <div class="font-display font-bold text-lg text-gradient">144</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">Desa/Kel.</div>
+              </div>
+              <div class="glass-subtle rounded-2xl p-3">
+                <div class="font-display font-bold text-lg text-gradient">100%</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">Digital Flow</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TENTANG & RINGKASAN KOMPETENSI (WITH SCROLL REVEAL COUNTERS) -->
+    <section id="tentang" class="space-y-8">
+      <div class="glass-panel rounded-[30px] p-6 sm:p-9 reveal-item">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="badge-glass px-3.5 py-1.5 rounded-full text-xs font-medium inline-block">
+              Tentang &amp; Pendekatan Kerja
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug">
+              Menjembatani Perencanaan Strategis dengan <span class="text-gradient">Otomasi Data Modern</span>
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Dalam tata kelola pemerintahan daerah, tantangan utama sering kali terletak pada data lapangan yang tersebar, proses verifikasi berjenjang yang memakan waktu, serta kebutuhan penyajian informasi yang cepat bagi pimpinan.
+            </p>
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+              Saya merancang solusi digital praktis yang menggabungkan ketajaman analisis perencanaan (RKPD/APBD &amp; indikator sosial) dengan teknologi <em>low-code</em>, otomatisasi skrip, serta antarmuka dasbor interaktif sehingga alur kerja tim menjadi lebih akurat, terukur, dan transparan.
+            </p>
+          </div>
+
+          <!-- Animated Counters Grid -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-card spotlight-card rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center mb-3">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <div class="font-display text-3xl font-bold text-gradient">
+                <span class="counter-value" data-target="15">0</span>+
+              </div>
+              <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+                Indikator &amp; Sumber Data Terintegrasi
+              </p>
+            </div>
+
+            <div class="glass-card spotlight-card rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center mb-3">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="font-display text-3xl font-bold text-gradient">
+                <span class="counter-value" data-target="80">0</span>%
+              </div>
+              <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+                Efisiensi Waktu Rekap &amp; Persuratan
+              </p>
+            </div>
+
+            <div class="glass-card spotlight-card rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center mb-3">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <div class="font-display text-3xl font-bold text-gradient">
+                <span class="counter-value" data-target="3">0</span> Tier
+              </div>
+              <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+                Alur Verifikasi Desa, Kecamatan &amp; Admin
+              </p>
+            </div>
+
+            <div class="glass-card spotlight-card rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center mb-3">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="font-display text-3xl font-bold text-gradient">
+                <span class="counter-value" data-target="100">0</span>%
+              </div>
+              <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+                Tata Kelola Akses Berbasis Peran
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PORTOFOLIO UNGGULAN (MANSAKAI SAJA) -->
+    <section id="proyek" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal-item">
+        <div>
+          <span class="badge-glass px-3.5 py-1.5 rounded-full text-xs font-medium inline-block mb-2">
+            Portofolio Terpilih
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">
+            Portofolio: Mansakai
+          </h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">
+            Catatan privasi: Seluruh ilustrasi angka pada studi kasus merupakan data agregat/simulasi tanpa menampilkan identitas pribadi warga.
+          </p>
+        </div>
+
+        <a
+          href="https://kanggilian-crypto.github.io/Mansakai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 self-start md:self-auto"
+        >
+          <i class="fa-solid fa-globe" style="color: var(--accent-primary);"></i>
+          <span>kanggilian-crypto.github.io/Mansakai</span>
+          <i class="fa-solid fa-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Single Featured Portfolio Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 gap-6">
+        <article
+          class="project-card glass-card spotlight-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between reveal-item"
+          data-category="web appsheet"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+                  Portofolio Utama
+                </span>
+                <span class="badge-glass px-3 py-1 rounded-full text-xs font-medium">
+                  Web &amp; Dashboard
+                </span>
+                <span class="badge-glass px-3 py-1 rounded-full text-xs font-medium">
+                  AppSheet &amp; Otomasi
+                </span>
+              </div>
+              <span class="text-xs font-medium" style="color: var(--text-muted);">
+                Kabupaten Banggai Kepulauan
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 space-y-3">
+                <h3 class="font-display text-xl sm:text-2xl font-bold">
+                  MANSAKAI (Sandung Isulan Mansakai) — Sistem Pemetaan Kesejahteraan Sosial, Perumahan &amp; Infrastruktur Digital
+                </h3>
+                <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  Ekosistem pendataan lapangan, verifikasi berjenjang (Desa &rarr; Kecamatan &rarr; Admin), portal pengajuan hak akses peran bergaya <em>glassmorphism</em>, serta dasbor analitik eksekutif tiga modul (<strong>Dash</strong>, <strong>Perum</strong>, <strong>Infra</strong>) untuk memantau indikator kesejahteraan sosial dan kondisi fisik rumah secara <em>real-time</em>.
+                </p>
+                <div class="pt-1">
+                  <a
+                    href="https://kanggilian-crypto.github.io/Mansakai/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold hover:underline"
+                    style="color: var(--accent-primary);"
+                  >
+                    <i class="fa-solid fa-link"></i>
+                    <span>https://kanggilian-crypto.github.io/Mansakai/</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Mini Glass Dashboard Preview with Beranda.jpg & Logo.png -->
+              <div class="lg:col-span-5">
+                <div class="mansakai-preview-banner rounded-2xl p-4 sm:p-5 space-y-3.5 text-white shadow-lg">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                      <img
+                        src="Logo.png"
+                        alt="Logo Mansakai"
+                        class="w-6 h-6 rounded-full object-contain bg-white/90 p-0.5"
+                        onerror="this.style.display='none';"
+                      />
+                      <span class="font-semibold text-white">MANSAKAI • Pratinjau Modul</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/20 backdrop-blur-md border border-white/30 text-white">
+                      3 Modul Aktif
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="rounded-xl p-2.5 bg-white/15 backdrop-blur-md border border-white/25">
+                      <div class="text-[11px] text-white/80">Dash</div>
+                      <div class="font-display font-bold text-sm text-white">Desil &amp; PBI</div>
+                    </div>
+                    <div class="rounded-xl p-2.5 bg-white/15 backdrop-blur-md border border-white/25">
+                      <div class="text-[11px] text-white/80">Perum</div>
+                      <div class="font-display font-bold text-sm text-white">Rumah</div>
+                    </div>
+                    <div class="rounded-xl p-2.5 bg-white/15 backdrop-blur-md border border-white/25">
+                      <div class="text-[11px] text-white/80">Infra</div>
+                      <div class="font-display font-bold text-sm text-white">Sanitasi</div>
+                    </div>
+                  </div>
+                  <div class="text-[11px] flex items-center justify-between pt-1 text-white/85">
+                    <span><i class="fa-solid fa-lock mr-1 text-emerald-300"></i>Data agregat teranonimisasi</span>
+                    <span>Notifikasi PIC Otomatis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs" style="color: var(--text-muted);">
+              Akses langsung aplikasi Mansakai atau baca rincian arsitektur studi kasus
+            </span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="openCaseStudy('mansakai')"
+                class="btn-secondary-glass px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Baca Studi Kasus</span>
+                <i class="fa-solid fa-circle-info text-xs"></i>
+              </button>
+              <a
+                href="https://kanggilian-crypto.github.io/Mansakai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary-glass px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <span>Kunjungi Mansakai</span>
+                <i class="fa-solid fa-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. KEAHLIAN & TECH STACK (SPOTLIGHT GLASS CARDS) -->
+    <section id="keahlian" class="space-y-8">
+      <div class="reveal-item">
+        <span class="badge-glass px-3.5 py-1.5 rounded-full text-xs font-medium inline-block mb-2">
+          Kompetensi Teknis
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold">
+          Keahlian &amp; Tech Stack
+        </h2>
+        <p class="text-sm mt-1" style="color: var(--text-secondary);">
+          Kombinasi analisis data mendalam, otomasi proses bisnis, dan desain antarmuka modern.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Category 1: Data Analytics -->
+        <div class="glass-card spotlight-card rounded-[28px] p-6 sm:p-7 space-y-5 reveal-item">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white flex items-center justify-center text-lg shadow-md">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <span class="text-xs font-medium" style="color: var(--text-muted);">01 • Analitik</span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-bold">Data Analytics &amp; BI</h3>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+              Pembersihan data (ETL), pemodelan relasional, dan visualisasi indikator kinerja.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Excel 2024</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Power Query</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Power Pivot</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">DAX</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Power BI</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Low-Code & Automation -->
+        <div class="glass-card spotlight-card rounded-[28px] p-6 sm:p-7 space-y-5 reveal-item">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center text-lg shadow-md">
+              <i class="fa-solid fa-gears"></i>
+            </div>
+            <span class="text-xs font-medium" style="color: var(--text-muted);">02 • Otomasi</span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-bold">Low-Code &amp; Automation</h3>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+              Pengembangan aplikasi lapangan, alur persetujuan berjenjang, dan skrip integrasi cloud.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">AppSheet</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Google Apps Script</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Google Workspace</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Excel VBA</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Web & UI -->
+        <div class="glass-card spotlight-card rounded-[28px] p-6 sm:p-7 space-y-5 reveal-item">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-600 text-white flex items-center justify-center text-lg shadow-md">
+              <i class="fa-solid fa-palette"></i>
+            </div>
+            <span class="text-xs font-medium" style="color: var(--text-muted);">03 • Antarmuka</span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-bold">Web &amp; UI Design</h3>
+            <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">
+              Perancangan dasbor web responsif, estetika glassmorphism, dan publikasi repositori.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">HTML5</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">CSS3 Glassmorphism</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Bootstrap 5</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">Chart.js</span>
+            <span class="glass-subtle px-3 py-1.5 rounded-xl text-xs font-medium">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KONTAK & KOLABORASI -->
+    <section id="kontak" class="reveal-item">
+      <div class="glass-panel rounded-[30px] p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="badge-glass px-3.5 py-1.5 rounded-full text-xs font-medium inline-block">
+              Kontak &amp; Kolaborasi
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">
+              Mari Berdiskusi Tentang <span class="text-gradient">Data &amp; Sistem Digital</span>
+            </h2>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Tertarik berdiskusi mengenai perancangan dasbor analitik, otomatisasi alur kerja perkantoran, atau pengembangan aplikasi berbasis AppSheet dan Web? Kirim pesan melalui formulir di samping.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="glass-subtle rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--text-muted);">Lokasi</div>
+                  <div class="text-sm font-medium">Kabupaten Banggai Kepulauan, Sulawesi Tengah</div>
+                </div>
+              </div>
+
+              <div class="glass-subtle rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--text-muted);">Aplikasi Mansakai</div>
+                  <a href="https://kanggilian-crypto.github.io/Mansakai/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium hover:underline break-all" style="color: var(--accent-primary);">
+                    https://kanggilian-crypto.github.io/Mansakai/
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glass Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="glass-subtle rounded-[24px] p-6 sm:p-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+                    Nama Lengkap
+                  </label>
+                  <input
+                    id="contactName"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Contoh: Andi Pratama"
+                    class="glass-input w-full rounded-2xl px-4 py-3 text-sm"
+                  />
+                </div>
+                <div>
+                  <label for="contactEmail" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+                    Alamat Email
+                  </label>
+                  <input
+                    id="contactEmail"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="nama@instansi.go.id"
+                    class="glass-input w-full rounded-2xl px-4 py-3 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contactTopic" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+                  Topik Diskusi
+                </label>
+                <select id="contactTopic" name="topic" class="glass-input w-full rounded-2xl px-4 py-3 text-sm">
+                  <option value="Sistem & Dasbor Mansakai">Sistem &amp; Dasbor Mansakai</option>
+                  <option value="Pengembangan Dasbor & Visualisasi Data">Pengembangan Dasbor &amp; Visualisasi Data</option>
+                  <option value="Otomasi AppSheet & Google Apps Script">Otomasi AppSheet &amp; Google Apps Script</option>
+                  <option value="Analisis Perencanaan RKPD / APBD & BI">Analisis Perencanaan RKPD / APBD &amp; BI</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
+                  Pesan Singkat
+                </label>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Tuliskan kebutuhan sistem, analisis data, atau pertanyaan Anda..."
+                  class="glass-input w-full rounded-2xl px-4 py-3 text-sm"
+                ></textarea>
+              </div>
+
+              <!-- Confirmation Message Box (No alert()) -->
+              <div id="contactFeedback" class="hidden rounded-2xl p-4 text-xs sm:text-sm glass-panel border border-emerald-400/50">
+                <div class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-base mt-0.5"></i>
+                  <div>
+                    <p class="font-semibold">Pesan Berhasil Dicatat</p>
+                    <p id="contactFeedbackText" class="mt-0.5" style="color: var(--text-secondary);"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button type="submit" class="btn-primary-glass px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                  <span>Kirim Pesan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="glass-nav rounded-3xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-muted);">
+      <div>
+        &copy; <span id="currentYear">2026</span> <strong style="color: var(--text-primary);">Adi Sadedy</strong> • Perencanaan, Analisis Data &amp; Otomasi Sistem Digital.
+      </div>
+      <div>
+        Dibangun dengan estetika <em>Full Glassmorphism</em>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-panel rounded-[30px] max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-purple-500/15">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-2xl overflow-hidden border border-white/80 shadow-md shrink-0 bg-white/80 flex items-center justify-center">
+            <img
+              src="Foto.png"
+              alt="Foto Adi Sadedy"
+              class="w-full h-full avatar-foto"
+              onerror="this.onerror=null; this.src='Logo.png';"
+            />
+          </div>
+          <div>
+            <span id="modalBadge" class="badge-glass px-3 py-1 rounded-full text-xs font-medium inline-block mb-2">
+              Studi Kasus
+            </span>
+            <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold">
+              Judul Proyek
+            </h3>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeCaseStudy()"
+          aria-label="Tutup Studi Kasus"
+          class="btn-secondary-glass w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modalBody" class="py-5 space-y-5 text-sm leading-relaxed" style="color: var(--text-secondary);">
+        <!-- Dynamic Content Rendered via JS -->
+      </div>
+
+      <div class="pt-4 border-t border-purple-500/15 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="https://kanggilian-crypto.github.io/Mansakai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary-glass px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+        >
+          <i class="fa-solid fa-up-right-from-square text-xs" style="color: var(--accent-primary);"></i>
+          <span>Buka Mansakai</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeCaseStudy()"
+          class="btn-primary-glass px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          Tutup Studi Kasus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================================
+    // 1. THEME SWITCHER (LIGHT GLASS <-> DARK OBSIDIAN GLASS)
+    // ==========================================================================
+    const htmlEl = document.documentElement;
+    const btnThemeToggle = document.getElementById('btnThemeToggle');
+    const iconTheme = document.getElementById('iconTheme');
+    const labelTheme = document.getElementById('labelTheme');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('as_portfolio_theme', theme);
+      if (theme === 'dark') {
+        iconTheme.className = 'fa-solid fa-sun text-amber-400';
+        labelTheme.textContent = 'Light Glass';
+      } else {
+        iconTheme.className = 'fa-solid fa-moon text-purple-600';
+        labelTheme.textContent = 'Obsidian Glass';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('as_portfolio_theme') || 'light';
+    applyTheme(savedTheme);
+
+    btnThemeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+
+    // ==========================================================================
+    // 2. MOBILE MENU TOGGLE
+    // ==========================================================================
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+
+    btnMobileMenu.addEventListener('click', () => {
+      mobileMenuPanel.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenuPanel.classList.add('hidden');
+      });
+    });
+
+    // ==========================================================================
+    // 3. TYPEWRITER ANIMATION FOR HERO SPECIALIZATION
+    // ==========================================================================
+    const specializations = [
+      'Data Analytics & BI',
+      'AppSheet & Google Apps Script',
+      'Excel VBA & Power Query',
+      'Web Dashboard & UI Design'
+    ];
+    const typewriterEl = document.getElementById('typewriterText');
+    let specIndex = 0;
+    let charIndex = specializations[0].length;
+    let isDeleting = true;
+
+    function runTypewriter() {
+      const currentWord = specializations[specIndex];
+      if (isDeleting) {
+        charIndex--;
+        typewriterEl.textContent = currentWord.substring(0, charIndex);
+        if (charIndex === 0) {
+          isDeleting = false;
+          specIndex = (specIndex + 1) % specializations.length;
+          setTimeout(runTypewriter, 350);
+          return;
+        }
+        setTimeout(runTypewriter, 45);
+      } else {
+        charIndex++;
+        typewriterEl.textContent = currentWord.substring(0, charIndex);
+        if (charIndex === currentWord.length) {
+          isDeleting = true;
+          setTimeout(runTypewriter, 1900);
+          return;
+        }
+        setTimeout(runTypewriter, 75);
+      }
+    }
+    setTimeout(runTypewriter, 1800);
+
+    // ==========================================================================
+    // 4. 3D MOUSE-TRACKING TILT ON HERO GLASS CARD
+    // ==========================================================================
+    const heroTiltCard = document.getElementById('heroTiltCard');
+    if (heroTiltCard) {
+      heroTiltCard.addEventListener('mousemove', (e) => {
+        const rect = heroTiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        heroTiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      });
+
+      heroTiltCard.addEventListener('mouseleave', () => {
+        heroTiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // ==========================================================================
+    // 5. CURSOR SPOTLIGHT EFFECT ON GLASS CARDS
+    // ==========================================================================
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // ==========================================================================
+    // 6. SCROLL REVEAL & ANIMATED COUNTERS (INTERSECTION OBSERVER)
+    // ==========================================================================
+    let countersStarted = false;
+
+    function animateCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      document.querySelectorAll('.counter-value').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        const duration = 1300;
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target;
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.querySelector('.counter-value')) {
+              animateCounters();
+            }
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+
+    // ==========================================================================
+    // 7. CASE STUDY MODAL DATA & HANDLERS (MANSAKAI ONLY)
+    // ==========================================================================
+    const caseStudies = {
+      mansakai: {
+        badge: 'Portofolio Utama • Mansakai',
+        title: 'MANSAKAI (Sandung Isulan Mansakai) — Sistem Pemetaan Kesejahteraan Sosial, Perumahan & Infrastruktur Digital',
+        html: `
+          <div class="glass-subtle rounded-2xl p-4 space-y-2">
+            <h4 class="font-display font-semibold text-base" style="color: var(--text-primary);">Gambaran Umum &amp; Tujuan</h4>
+            <p>MANSAKAI dirancang untuk menyederhanakan proses pendataan lapangan, verifikasi berjenjang, dan pemantauan indikator kesejahteraan sosial serta kelayakan perumahan di wilayah Kabupaten Banggai Kepulauan. Sistem ini menggantikan kompilasi lembar kerja terpisah menjadi alur kerja digital yang terukur.</p>
+            <p class="pt-1">
+              <strong>Tautan Aplikasi:</strong>
+              <a href="https://kanggilian-crypto.github.io/Mansakai/" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent-primary);">
+                https://kanggilian-crypto.github.io/Mansakai/
+              </a>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-subtle rounded-2xl p-4">
+              <div class="font-semibold text-xs uppercase mb-1" style="color: var(--accent-primary);">Modul 1 • Dash</div>
+              <p class="text-xs">Rekapitulasi status approval terhadap total data kelompok kesejahteraan (Desil), sebaran per kecamatan, serta cakupan PBI Nasional dan PBI Pemda.</p>
+            </div>
+            <div class="glass-subtle rounded-2xl p-4">
+              <div class="font-semibold text-xs uppercase mb-1" style="color: var(--accent-primary);">Modul 2 • Perum</div>
+              <p class="text-xs">Visualisasi status kepemilikan rumah dan kondisi fisik bangunan meliputi jenis lantai, atap, serta dinding terluas.</p>
+            </div>
+            <div class="glass-subtle rounded-2xl p-4">
+              <div class="font-semibold text-xs uppercase mb-1" style="color: var(--accent-primary);">Modul 3 • Infra</div>
+              <p class="text-xs">Pemetaan akses sumber air minum utama, penerangan, bahan bakar memasak, fasilitas BAB, jenis kloset, dan pembuangan akhir tinja.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-display font-semibold text-base" style="color: var(--text-primary);">Alur Verifikasi &amp; Portal Akses Glassmorphism</h4>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+              <li><strong>Verifikasi Berjenjang:</strong> Pengajuan data dari Operator/Pencacah Desa memicu notifikasi otomatis kepada Verifikator/PIC Kecamatan untuk pemeriksaan sebelum disetujui.</li>
+              <li><strong>Portal Pengajuan Akses Mandiri:</strong> Pengguna baru dapat mengajukan peran (Operator, Verifikator, atau Pimpinan/Viewer) melalui form web bergaya <em>glassmorphism</em> yang terhubung langsung ke Google Apps Script.</li>
+            </ul>
+          </div>
+
+          <div class="glass-subtle rounded-2xl p-4 border border-emerald-500/30">
+            <h4 class="font-display font-semibold text-sm flex items-center gap-2 mb-1" style="color: var(--text-primary);">
+              <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+              <span>Pendekatan Privasi &amp; Keamanan Data</span>
+            </h4>
+            <p class="text-xs">Seluruh tampilan portofolio ini menggunakan angka simulasi dan statistik agregat teranonimisasi. Tidak ada data identitas warga, NIK, nomor KK, nomor telepon, maupun kredensial internal yang diekspos ke publik.</p>
+          </div>
+        `
+      }
+    };
+
+    const caseStudyModal = document.getElementById('caseStudyModal');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openCaseStudy(key) {
+      const item = caseStudies[key];
+      if (!item) return;
+      modalBadge.textContent = item.badge;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.html;
+      caseStudyModal.classList.remove('hidden');
+      caseStudyModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      caseStudyModal.classList.add('hidden');
+      caseStudyModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    caseStudyModal.addEventListener('click', (e) => {
+      if (e.target === caseStudyModal) {
+        closeCaseStudy();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !caseStudyModal.classList.contains('hidden')) {
+        closeCaseStudy();
+      }
+    });
+
+    // ==========================================================================
+    // 8. CONTACT FORM INTERACTIVE FEEDBACK (NO ALERT)
+    // ==========================================================================
+    const contactForm = document.getElementById('contactForm');
+    const contactFeedback = document.getElementById('contactFeedback');
+    const contactFeedbackText = document.getElementById('contactFeedbackText');
+
+    const NOMOR_WA_TUJUAN = "6282126338958"; // Ganti dengan nomor WA Anda, contoh: 6281234567890
+
+	contactForm.addEventListener('submit', (e) => {
+	e.preventDefault();
+
+	const name = document.getElementById('contactName').value.trim();
+	const email = document.getElementById('contactEmail').value.trim();
+	const topic = document.getElementById('contactTopic').value;
+	const message = document.getElementById('contactMessage').value.trim();
+
+	const teksPesan = [
+    "Halo Adi Sadedy, ada pesan baru dari portofolio:",
+    `• Nama: ${name}`,
+    `• Email: ${email}`,
+    `• Topik: ${topic}`,
+    `• Pesan: ${message}`
+	].join("\n");
+
+	const urlWhatsApp = `https://wa.me/${NOMOR_WA_TUJUAN}?text=${encodeURIComponent(teksPesan)}`;
+
+	contactFeedbackText.textContent = `Pesan untuk ${name} siap dikirim ke WhatsApp. Membuka jendela WhatsApp...`;
+	contactFeedback.classList.remove('hidden');
+
+	window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
+	contactForm.reset();
+	});
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
