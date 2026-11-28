@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adi Sadedy — Perencanaan, Analisis Data & Otomasi Sistem Digital</title>
-  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="icon" type="image/png" href="LOGO.PNG" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -312,7 +312,7 @@
       box-shadow: 0 6px 18px rgba(24, 24, 27, 0.2);
     }
 
-    /* Local Media Asset Containers (Logo.png, Foto.png, Beranda.jpg) */
+    /* Local Media Asset Containers (LOGO.PNG, Foto.png, Beranda.jpg) */
     .avatar-foto {
       object-fit: cover;
       object-position: center 12%;
@@ -403,14 +403,14 @@
   <!-- 1. STICKY FLOATING GLASS NAVBAR -->
   <header class="sticky top-4 z-40 px-4 sm:px-6">
     <nav class="glass-nav max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Identity with Logo.png -->
+      <!-- Brand Identity with LOGO.PNG -->
       <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
         <div class="relative w-10 h-10 rounded-full bg-white/85 border border-purple-200/80 flex items-center justify-center overflow-hidden shadow-md group-hover:scale-105 transition-transform shrink-0">
           <img
-            src="Logo.png"
+            src="LOGO.PNG"
             alt="Logo Adi Sadedy"
             class="w-full h-full object-contain p-1"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="if (!this.dataset.f1) { this.dataset.f1 = '1'; this.src = 'LOGO.png'; } else if (!this.dataset.f2) { this.dataset.f2 = '1'; this.src = 'Logo.png'; } else { this.style.display = 'none'; this.nextElementSibling.classList.remove('hidden'); }"
           />
           <span class="hidden w-full h-full bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-display font-bold text-sm">
             AS
@@ -750,16 +750,16 @@
                 </div>
               </div>
 
-              <!-- Mini Glass Dashboard Preview with Beranda.jpg & Logo.png -->
+              <!-- Mini Glass Dashboard Preview with Beranda.jpg & LOGO.PNG -->
               <div class="lg:col-span-5">
                 <div class="mansakai-preview-banner rounded-2xl p-4 sm:p-5 space-y-3.5 text-white shadow-lg">
                   <div class="flex items-center justify-between gap-2 text-xs">
                     <div class="flex items-center gap-2">
                       <img
-                        src="Logo.png"
+                        src="LOGO.PNG"
                         alt="Logo Mansakai"
                         class="w-6 h-6 rounded-full object-contain bg-white/90 p-0.5"
-                        onerror="this.style.display='none';"
+                        onerror="if (!this.dataset.f1) { this.dataset.f1 = '1'; this.src = 'LOGO.png'; } else if (!this.dataset.f2) { this.dataset.f2 = '1'; this.src = 'Logo.png'; } else { this.style.display = 'none'; }"
                       />
                       <span class="font-semibold text-white">MANSAKAI • Pratinjau Modul</span>
                     </div>
@@ -909,7 +909,7 @@
       </div>
     </section>
 
-    <!-- 6. KONTAK & KOLABORASI -->
+    <!-- 6. KONTAK & KOLABORASI (LAYANAN FORM EMAIL) -->
     <section id="kontak" class="reveal-item">
       <div class="glass-panel rounded-[30px] p-6 sm:p-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -921,7 +921,7 @@
               Mari Berdiskusi Tentang <span class="text-gradient">Data &amp; Sistem Digital</span>
             </h2>
             <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Tertarik berdiskusi mengenai perancangan dasbor analitik, otomatisasi alur kerja perkantoran, atau pengembangan aplikasi berbasis AppSheet dan Web? Kirim pesan melalui formulir di samping.
+              Tertarik berdiskusi mengenai perancangan dasbor analitik, otomatisasi alur kerja perkantoran, atau pengembangan aplikasi berbasis AppSheet dan Web? Kirim pesan langsung melalui formulir email di samping.
             </p>
 
             <div class="space-y-3 pt-2">
@@ -932,6 +932,16 @@
                 <div>
                   <div class="text-xs" style="color: var(--text-muted);">Lokasi</div>
                   <div class="text-sm font-medium">Kabupaten Banggai Kepulauan, Sulawesi Tengah</div>
+                </div>
+              </div>
+
+              <div class="glass-subtle rounded-2xl p-4 flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl badge-glass flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-xs" style="color: var(--text-muted);">Saluran Pesan</div>
+                  <div class="text-sm font-medium">Layanan Form Email Terhubung</div>
                 </div>
               </div>
 
@@ -949,7 +959,7 @@
             </div>
           </div>
 
-          <!-- Glass Contact Form -->
+          <!-- Glass Email Contact Form -->
           <div class="lg:col-span-7">
             <form id="contactForm" class="glass-subtle rounded-[24px] p-6 sm:p-7 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -968,7 +978,7 @@
                 </div>
                 <div>
                   <label for="contactEmail" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">
-                    Alamat Email
+                    Alamat Email Pengirim
                   </label>
                   <input
                     id="contactEmail"
@@ -1007,19 +1017,19 @@
                 ></textarea>
               </div>
 
-              <!-- Confirmation Message Box (No alert()) -->
+              <!-- Confirmation / Error Message Box (No alert()) -->
               <div id="contactFeedback" class="hidden rounded-2xl p-4 text-xs sm:text-sm glass-panel border border-emerald-400/50">
                 <div class="flex items-start gap-3">
-                  <i class="fa-solid fa-circle-check text-emerald-500 text-base mt-0.5"></i>
+                  <i id="contactFeedbackIcon" class="fa-solid fa-circle-check text-emerald-500 text-base mt-0.5"></i>
                   <div>
-                    <p class="font-semibold">Pesan Berhasil Dicatat</p>
+                    <p id="contactFeedbackTitle" class="font-semibold">Email Berhasil Dikirim</p>
                     <p id="contactFeedbackText" class="mt-0.5" style="color: var(--text-secondary);"></p>
                   </div>
                 </div>
               </div>
 
               <div class="flex justify-end pt-1">
-                <button type="submit" class="btn-primary-glass px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+                <button id="btnSubmitContact" type="submit" class="btn-primary-glass px-7 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
                   <i class="fa-solid fa-paper-plane text-xs"></i>
                   <span>Kirim Pesan</span>
                 </button>
@@ -1053,7 +1063,7 @@
               src="Foto.png"
               alt="Foto Adi Sadedy"
               class="w-full h-full avatar-foto"
-              onerror="this.onerror=null; this.src='Logo.png';"
+              onerror="this.onerror=null; this.src='LOGO.PNG';"
             />
           </div>
           <div>
@@ -1350,38 +1360,98 @@
     });
 
     // ==========================================================================
-    // 8. CONTACT FORM INTERACTIVE FEEDBACK (NO ALERT)
+    // 8. EMAIL FORM SERVICE HANDLER (FORMSPREE / WEB3FORMS ENDPOINT)
     // ==========================================================================
+    // Ganti URL di bawah dengan endpoint layanan form email Anda (contoh: https://formspree.io/f/xxxxxxxx)
+    const ENDPOINT_FORM_EMAIL = "https://formspree.io/f/your_form_id";
+
     const contactForm = document.getElementById('contactForm');
     const contactFeedback = document.getElementById('contactFeedback');
+    const contactFeedbackIcon = document.getElementById('contactFeedbackIcon');
+    const contactFeedbackTitle = document.getElementById('contactFeedbackTitle');
     const contactFeedbackText = document.getElementById('contactFeedbackText');
+    const btnSubmitContact = document.getElementById('btnSubmitContact');
 
-    const NOMOR_WA_TUJUAN = "6282126338958"; // Ganti dengan nomor WA Anda, contoh: 6281234567890
+    function setFeedbackState(isSuccess, title, message) {
+      contactFeedback.classList.remove('hidden', 'border-emerald-400/50', 'border-rose-400/50');
+      if (isSuccess) {
+        contactFeedback.classList.add('border-emerald-400/50');
+        contactFeedbackIcon.className = 'fa-solid fa-circle-check text-emerald-500 text-base mt-0.5';
+      } else {
+        contactFeedback.classList.add('border-rose-400/50');
+        contactFeedbackIcon.className = 'fa-solid fa-circle-exclamation text-rose-500 text-base mt-0.5';
+      }
+      contactFeedbackTitle.textContent = title;
+      contactFeedbackText.textContent = message;
+    }
 
-	contactForm.addEventListener('submit', (e) => {
-	e.preventDefault();
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-	const name = document.getElementById('contactName').value.trim();
-	const email = document.getElementById('contactEmail').value.trim();
-	const topic = document.getElementById('contactTopic').value;
-	const message = document.getElementById('contactMessage').value.trim();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const topic = document.getElementById('contactTopic').value;
+      const message = document.getElementById('contactMessage').value.trim();
 
-	const teksPesan = [
-    "Halo Adi Sadedy, ada pesan baru dari portofolio:",
-    `• Nama: ${name}`,
-    `• Email: ${email}`,
-    `• Topik: ${topic}`,
-    `• Pesan: ${message}`
-	].join("\n");
+      if (!name || !email || !message) {
+        setFeedbackState(false, 'Data Belum Lengkap', 'Mohon isi nama lengkap, alamat email pengirim, dan pesan singkat.');
+        return;
+      }
 
-	const urlWhatsApp = `https://wa.me/${NOMOR_WA_TUJUAN}?text=${encodeURIComponent(teksPesan)}`;
+      if (!ENDPOINT_FORM_EMAIL || ENDPOINT_FORM_EMAIL.includes('your_form_id')) {
+        setFeedbackState(
+          false,
+          'Endpoint Email Belum Diatur',
+          'Silakan ganti nilai ENDPOINT_FORM_EMAIL pada kode dengan URL endpoint layanan form email Anda agar pesan dapat terkirim ke email.'
+        );
+        return;
+      }
 
-	contactFeedbackText.textContent = `Pesan untuk ${name} siap dikirim ke WhatsApp. Membuka jendela WhatsApp...`;
-	contactFeedback.classList.remove('hidden');
+      btnSubmitContact.disabled = true;
+      const originalBtnHtml = btnSubmitContact.innerHTML;
+      btnSubmitContact.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Mengirim Email...</span>';
 
-	window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
-	contactForm.reset();
-	});
+      try {
+        const response = await fetch(ENDPOINT_FORM_EMAIL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message,
+            _subject: `[Portofolio Adi Sadedy] ${topic} — ${name}`
+          })
+        });
+
+        if (response.ok) {
+          setFeedbackState(
+            true,
+            'Email Berhasil Dikirim',
+            `Terima kasih, ${name}. Pesan Anda terkait topik "${topic}" telah dikirim melalui layanan form email.`
+          );
+          contactForm.reset();
+        } else {
+          setFeedbackState(
+            false,
+            'Gagal Mengirim Email',
+            'Layanan form email menolak permintaan. Periksa kembali URL endpoint form Anda.'
+          );
+        }
+      } catch (err) {
+        setFeedbackState(
+          false,
+          'Kesalahan Jaringan',
+          'Tidak dapat terhubung ke layanan form email. Periksa koneksi internet Anda lalu coba lagi.'
+        );
+      } finally {
+        btnSubmitContact.disabled = false;
+        btnSubmitContact.innerHTML = originalBtnHtml;
+      }
+    });
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
   </script>
