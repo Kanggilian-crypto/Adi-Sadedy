@@ -1035,7 +1035,36 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10">
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 pb-10 space-y-6">
+    <!-- Blok Statistik Agregat GA4 (Looker Studio / Data Studio) di Footer -->
+    <section id="analitik-web" class="space-y-4">
+      <div class="glass-panel rounded-[28px] p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="badge-glass px-3 py-1 rounded-full text-xs font-medium inline-block mb-1">
+              Statistik Agregat GA4
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold">
+              Ringkasan Kunjungan Portofolio Adi Sadedy
+            </h2>
+          </div>
+          <span class="text-xs" style="color: var(--text-muted);">
+            Sumber: Google Analytics 4 (G-RYPVJZ38NS) via Looker Studio
+          </span>
+        </div>
+
+        <div class="w-full overflow-hidden rounded-2xl glass-subtle" style="min-height: 460px;">
+          <iframe
+            src="https://datastudio.google.com/embed/reporting/7d829f05-6498-4b16-9b45-ef22c187e0af/page/jAaEG"
+            title="Ringkasan Kunjungan Portofolio Adi Sadedy"
+            class="w-full h-[460px] sm:h-[540px] border-0"
+            allowfullscreen
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
     <div class="glass-nav rounded-3xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-muted);">
       <div>
         &copy; <span id="currentYear">2026</span> <strong style="color: var(--text-primary);">Adi Sadedy</strong> • Perencanaan, Analisis Data &amp; Otomasi Sistem Digital.
